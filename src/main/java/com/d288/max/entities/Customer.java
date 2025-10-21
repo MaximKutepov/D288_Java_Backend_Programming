@@ -1,0 +1,34 @@
+package com.d288.max.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.Date;
+import java.util.Set;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Customer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+    private String firstName;
+    private String lastName;
+    private String address;
+    private String postal_code;
+    private String phone;
+    private Date create_date;
+    private Date last_update;
+    @ManyToOne
+    @JoinColumn(name = "division_id")
+    private Division division;
+    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Cart> carts;
+
+
+
+}
