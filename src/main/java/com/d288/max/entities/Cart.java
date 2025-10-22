@@ -23,6 +23,7 @@ public class Cart {
     private Long cart_id;
     private String orderTrackingNumber;
     private BigDecimal package_price;
+    @Column(nullable = false)
     private int party_size;
 
     @Enumerated(EnumType.STRING)

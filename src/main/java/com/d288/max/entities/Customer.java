@@ -20,15 +20,21 @@ public class Customer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long customer_id;
+    @Column(nullable = false)
     private String firstName;
+    @Column(nullable = false)
     private String lastName;
+    @Column(nullable = false)
     private String address;
+    @Column(nullable = false)
     private String postal_code;
+    @Column(nullable = false)
     private String phone;
     @CreationTimestamp
     private Date create_date;
     @UpdateTimestamp
     private Date last_update;
+    @Column(nullable = false)
     @ManyToOne
     @JoinColumn(name = "division_id")
     private Division division;
