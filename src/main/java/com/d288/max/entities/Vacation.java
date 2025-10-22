@@ -9,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -20,7 +21,7 @@ public class Vacation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long vacation_id;
     private String vacation_title;
     private String description;
     private BigDecimal travel_price;
@@ -29,10 +30,7 @@ public class Vacation {
     private Date create_date;
     @UpdateTimestamp
     private Date last_update;
-    @OneToMany(mappedBy = "vacation", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Excursion> excursions;
+    @OneToMany(mappedBy = "vacation", cascade = CascadeType.ALL)
+    private Set<Excursion> excursions = new HashSet<>();
 
-    private void addVacation(){
-
-    }
 }
