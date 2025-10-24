@@ -4,6 +4,12 @@ import lombok.Data;
 
 @Data
 public class PurchaseResponse {
+    private String cartTrackingNumber;
+    
+    public PurchaseResponse() {
+    }
 
-    private final String cartTrackingNumber;
+    public PurchaseResponse(String cartTrackingNumber) {
+        this.cartTrackingNumber = cartTrackingNumber;
+    }
 }

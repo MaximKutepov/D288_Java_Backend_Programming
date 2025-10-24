@@ -1,9 +1,8 @@
 package com.d288.max.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -12,36 +11,36 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter
+@Setter
 @Table(name = "divisions")
 public class Division {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long division_id;
+    @Column(name = "division_id")
+    private Long id;
+    @Column(name = "division")
     private String division_name;
     @CreationTimestamp
     private Date create_date;
     @UpdateTimestamp
     private Date last_update;
 
-    @ManyToOne
-    @JoinColumn(name = "country_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "country_id", nullable = false, insertable = false, updatable = false)
     private Country country;
 
-    private Long country_id;
-
-    @OneToMany(mappedBy = "division", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "division", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Set<Customer> customers  = new HashSet<>();
 
+    @Column(name = "country_id")
+    private Long country_id;
 
-    private void setCountry(Country country) {
+    public void setCountry(Country country){
+        setCountry_id(country.getId());
         this.country = country;
     }
-
-
 
 
 }

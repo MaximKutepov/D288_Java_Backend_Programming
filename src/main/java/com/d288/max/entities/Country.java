@@ -20,13 +20,15 @@ public class Country {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long country_id;
+    @Column(name = "country_id")
+    private Long id;
+    @Column(name = "country")
     private String country_name;
     @CreationTimestamp
     private Date create_date;
     @UpdateTimestamp
     private Date last_update;
-    @OneToMany(mappedBy = "country", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "country", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Set<Division> divisions = new HashSet<>();
 
 }

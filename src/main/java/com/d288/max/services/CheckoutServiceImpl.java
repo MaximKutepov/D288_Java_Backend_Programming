@@ -35,6 +35,7 @@ public class CheckoutServiceImpl implements  CheckoutService{
         customer.add(cart);
 
         customerRepository.save(customer);
+        System.out.println("Generated Tracking Number: " + cartTrackingNumber);
 
         return new PurchaseResponse(cartTrackingNumber);
 
