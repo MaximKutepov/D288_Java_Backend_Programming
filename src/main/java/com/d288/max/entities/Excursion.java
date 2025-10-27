@@ -33,10 +33,10 @@ public class Excursion {
     @UpdateTimestamp
     private Date last_update;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "vacation_id", nullable = false)
     private Vacation vacation;
 
-    @ManyToMany(mappedBy = "excursions", fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "excursions")
     private Set<CartItem> cartItems = new HashSet<>();
 }

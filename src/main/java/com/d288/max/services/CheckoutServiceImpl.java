@@ -31,16 +31,15 @@ public class CheckoutServiceImpl implements  CheckoutService{
         String cartTrackingNumber = generateCartTrackingNumber();
         cart.setOrderTrackingNumber(cartTrackingNumber);
 
+        cart.setStatus(StatusType.ordered);
+
+        Customer customer = purchase.getCustomer();
+        cart.setCustomer(customer);
+
         Set<CartItem> cartItems = purchase.getCartItems();
         cartItems.forEach(item -> cart.add(item));
 
-        Customer customer = purchase.getCustomer();
-
-        cart.setCustomer(customer);
-
-        cart.setStatus(StatusType.ordered);
-
-        //cartRepository.save(cart);
+        cartRepository.save(cart);
 
         System.out.println("Generated Tracking Number: " + cartTrackingNumber);
 
