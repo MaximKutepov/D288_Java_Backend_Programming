@@ -1,29 +1,31 @@
 package com.d288.max.entities;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter
+@Setter
 @Table(name = "carts")
 public class Cart {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long cart_id;
+    @Column(name = "cart_id")
+    private Long id;
 
     @Column(name = "order_tracking_number")
     private String orderTrackingNumber;
+
+    @Column(name = "package_price")
     private BigDecimal package_price;
 
     @Column(nullable = false)
@@ -38,19 +40,20 @@ public class Cart {
     @UpdateTimestamp
     private Date last_update;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id")
+    @ManyToOne
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @EqualsAndHashCode.Exclude
-    @ToString.Exclude
-    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
-    @JsonManagedReference
-    private List<CartItem> cartItems = new ArrayList<>();
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
+    private Set<CartItem> cartItem = new HashSet<>();
 
     public void add(CartItem item) {
-        if (!this.cartItems.contains(item)) {
-            this.cartItems.add(item);
+        if (item != null){
+            if(cartItem == null){
+                cartItem = new HashSet<>();
+            }
+
+            cartItem.add(item);
             item.setCart(this);
         }
     }

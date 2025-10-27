@@ -2,8 +2,8 @@ package com.d288.max.controllers;
 
 
 import com.d288.max.services.CheckoutService;
-import com.d288.max.services.Purchase;
-import com.d288.max.services.PurchaseResponse;
+import com.d288.max.dto.Purchase;
+import com.d288.max.dto.PurchaseResponse;
 import org.springframework.web.bind.annotation.*;
 
 @CrossOrigin("http://localhost:4200")

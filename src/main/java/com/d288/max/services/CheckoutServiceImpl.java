@@ -1,9 +1,12 @@
 package com.d288.max.services;
 
-import com.d288.max.dao.CustomerRepository;
+import com.d288.max.dao.CartRepository;
+import com.d288.max.dto.Purchase;
+import com.d288.max.dto.PurchaseResponse;
 import com.d288.max.entities.Cart;
 import com.d288.max.entities.CartItem;
 import com.d288.max.entities.Customer;
+import com.d288.max.entities.StatusType;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -13,10 +16,10 @@ import java.util.UUID;
 @Service
 public class CheckoutServiceImpl implements  CheckoutService{
 
-    private CustomerRepository customerRepository;
+    private CartRepository cartRepository;
 
-    public CheckoutServiceImpl(CustomerRepository customerRepository){
-        this.customerRepository = customerRepository;
+    public CheckoutServiceImpl(CartRepository cartRepository){
+        this.cartRepository = cartRepository;
     }
 
     @Override
@@ -32,9 +35,13 @@ public class CheckoutServiceImpl implements  CheckoutService{
         cartItems.forEach(item -> cart.add(item));
 
         Customer customer = purchase.getCustomer();
-        customer.add(cart);
 
-        customerRepository.save(customer);
+        cart.setCustomer(customer);
+
+        cart.setStatus(StatusType.ordered);
+
+        //cartRepository.save(cart);
+
         System.out.println("Generated Tracking Number: " + cartTrackingNumber);
 
         return new PurchaseResponse(cartTrackingNumber);

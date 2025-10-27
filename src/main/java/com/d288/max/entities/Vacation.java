@@ -1,30 +1,29 @@
 package com.d288.max.entities;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+@Getter
+@Setter
 @Table(name = "vacations")
 public class Vacation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long vacation_id;
-
+    @Column(name = "vacation_id")
+    private Long id;
+    @Column(name = "vacation_title")
     private String vacation_title;
+    @Column(name = "description")
     private String description;
 
     @Column(name = "travel_fare_price")
@@ -39,7 +38,6 @@ public class Vacation {
     @UpdateTimestamp
     private Date last_update;
 
-    @OneToMany(mappedBy = "vacation", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
-    @JsonManagedReference
-    private List<Excursion> excursions = new ArrayList<>();
+    @OneToMany(mappedBy = "vacation")
+    private Set<Excursion> excursions = new HashSet<>();
 }

@@ -1,39 +1,41 @@
 package com.d288.max.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Table(name = "customers")
 public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long customer_id;
+    @Column(name = "customer_id")
+    private Long id;
 
-    @Column(nullable = false, name = "customer_first_name")
+    @Column(name = "customer_first_name")
     private String firstName;
 
-    @Column(nullable = false, name = "customer_last_name")
+    @Column(name = "customer_last_name")
     private String lastName;
 
-    @Column(nullable = false)
+    @Column(name = "address")
     private String address;
 
-    @Column(nullable = false)
+    @Column(name = "postal_code")
     private String postal_code;
 
-    @Column(nullable = false)
+    @Column(name = "phone")
     private String phone;
 
     @CreationTimestamp
@@ -46,11 +48,8 @@ public class Customer {
     @JoinColumn(name = "division_id", nullable = false)
     private Division division;
 
-    @EqualsAndHashCode.Exclude
-    @ToString.Exclude
-    @JsonIgnore
-    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Cart> carts = new ArrayList<>();
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
+    private Set<Cart> carts = new HashSet<>();
 
     public Customer(String firstName, String lastName, String address, String postal_code, String phone, Division division) {
         this.firstName = firstName;
@@ -62,7 +61,12 @@ public class Customer {
     }
 
     public void add(Cart cart) {
-        carts.add(cart);
-        cart.setCustomer(this);
+        if(cart != null){
+            if(carts == null){
+                carts = new HashSet<>();
+            }
+            carts.add(cart);
+            cart.setCustomer(this);
+        }
     }
 }

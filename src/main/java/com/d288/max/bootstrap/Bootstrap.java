@@ -30,7 +30,7 @@ public class Bootstrap implements CommandLineRunner {
             Division california = divisionRepository.findByDivisionName("California");
             Division newYork = divisionRepository.findByDivisionName("New York");
 
-            customerRepository.save(new Customer("John", "Doe", "123 Main St", "98001", "555-1234", florida));
+            customerRepository.save(new Customer("Gene", "Bryant", "123 Main St", "98001", "555-1234", florida));
             customerRepository.save(new Customer("Jane", "Smith", "456 Oak Ave", "98002", "555-5678", washington));
             customerRepository.save(new Customer("Michael", "Brown", "789 Pine Rd", "98003", "555-9012", oregon));
             customerRepository.save(new Customer("Sarah", "Johnson", "321 Maple Blvd", "98004", "555-3456", california));

@@ -8,9 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Data
@@ -21,11 +19,13 @@ public class Excursion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long excursion_id;
+    @Column(name = "excursion_id")
+    private Long id;
 
     private String excursion_title;
     private BigDecimal excursion_price;
-    private String image_url;
+    @Column(name = "image_url")
+    private String image_URL;
 
     @CreationTimestamp
     private Date create_date;
@@ -34,13 +34,9 @@ public class Excursion {
     private Date last_update;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "vacation_id")
-    @JsonBackReference
+    @JoinColumn(name = "vacation_id", nullable = false)
     private Vacation vacation;
 
-    @EqualsAndHashCode.Exclude
-    @ToString.Exclude
-    @JsonIgnore
     @ManyToMany(mappedBy = "excursions", fetch = FetchType.LAZY)
-    private List<CartItem> cartItems = new ArrayList<>();
+    private Set<CartItem> cartItems = new HashSet<>();
 }
